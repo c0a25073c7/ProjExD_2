@@ -78,16 +78,16 @@ def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
     戻り値：移動量タプルと画像Surfaceの辞書
     """
     kk_img = pg.image.load("fig/3.png")
-    kk_frip = pg.transform.flip(kk_img, True, False)
+    kk_flip = pg.transform.flip(kk_img, True, False)
 
     kk_dict = {
         (0, 0): pg.transform.rotozoom(kk_img, 0, 0.9),
         (-5, 0): pg.transform.rotozoom(kk_img, 0, 0.9),
         (-5, -5): pg.transform.rotozoom(kk_img, -45, 0.9),
         (-5, 5): pg.transform.rotozoom(kk_img, 45, 0.9),
-        (5, 0): pg.transform.rotozoom(kk_frip, 0, 0.9),
-        (5, -5): pg.transform.rotozoom(kk_frip, 45, 0.9),
-        (5, 5): pg.transform.rotozoom(kk_frip, -45, 0.9),
+        (5, 0): pg.transform.rotozoom(kk_flip, 0, 0.9),
+        (5, -5): pg.transform.rotozoom(kk_flip, 45, 0.9),
+        (5, 5): pg.transform.rotozoom(kk_flip, -45, 0.9),
         (0, -5): pg.transform.rotozoom(kk_img, -90, 0.9),
         (0, 5): pg.transform.rotozoom(kk_img, 90, 0.9),
     }
