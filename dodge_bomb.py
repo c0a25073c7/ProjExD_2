@@ -2,6 +2,7 @@ import os
 import sys
 import pygame as pg
 import random
+import time
 
 
 WIDTH, HEIGHT = 1100, 650
@@ -17,7 +18,7 @@ def check_bound(obj_rct: pg.Rect) -> tuple[bool, bool]:
     """
     引数：こうかとんRectかばくだんRect
     戻り値：タプル（横方向判定結果，縦方向判定結果）
-    画面内ならTrue，画面外ならFalse
+    画面内ならTrue,画面外ならFalse
     """
     yoko, tate = True, True
     if obj_rct.left < 0 or WIDTH < obj_rct.right:
@@ -25,6 +26,33 @@ def check_bound(obj_rct: pg.Rect) -> tuple[bool, bool]:
     if obj_rct.top < 0 or HEIGHT < obj_rct.bottom:
         tate = False
     return yoko, tate
+
+def gameover(screen: pg.Surface) -> None:
+    """
+    ゲームオーバー画面を表示する関数
+    """
+    black_img = pg.Surface((WIDTH, HEIGHT))
+    pg.draw.rect(black_img, (0, 0, 0), (0, 0, WIDTH, HEIGHT))
+    black_img.set_alpha(200)  
+
+    moji_font = pg.font.Font(None, 80)
+    txt = moji_font.render("GAME OVER", True, (255, 255, 255))
+    txt_rect = txt.get_rect(center=(WIDTH // 2, HEIGHT // 2))
+    black_img.blit(txt, txt_rect)
+
+    kk_img = pg.image.load("fig/8.png")
+    kk_left_rct = kk_img.get_rect(
+        center=(WIDTH // 2 - 250, HEIGHT // 2 )
+    )
+    kk_right_rct = kk_img.get_rect(
+        center=(WIDTH // 2 + 250, HEIGHT // 2 )
+    )
+    black_img.blit(kk_img, kk_left_rct)
+    black_img.blit(kk_img, kk_right_rct)
+
+    screen.blit(black_img, (0, 0))
+    pg.display.update()
+    time.sleep(5)
 
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
@@ -58,6 +86,7 @@ def main():
             kk_rct.move_ip(-sum_mv[0], -sum_mv[1])
         screen.blit(kk_img, kk_rct)
         if kk_rct.colliderect(bb_rct):
+            gameover(screen)
             return
         bb_rct.move_ip(vx, vy)
         yoko, tate = check_bound(bb_rct)
